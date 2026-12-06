@@ -7,6 +7,7 @@ import { loadConcerts, LANGS } from "./lib/events.mjs";
 import { buildIcs } from "./lib/ics.mjs";
 import { formatDate, formatTime } from "./lib/dates.mjs";
 import { icon } from "./lib/icons.mjs";
+import { goatcounterCode, activeLinks } from "./lib/settings.mjs";
 
 // Données structurées schema.org « MusicEvent » d'un concert
 function musicEventJsonLd(c, lang, site) {
@@ -45,10 +46,12 @@ export default function (eleventyConfig) {
   const site = () => {
     const s = readJson("site");
     if (process.env.SITE_URL) s.url = process.env.SITE_URL.replace(/\/$/, "");
+    // Statistiques : la variable GOATCOUNTER du dépôt GitHub, sinon la valeur de site.json
+    s.goatcounter = goatcounterCode(process.env.GOATCOUNTER || s.goatcounter);
     return s;
   };
   eleventyConfig.addGlobalData("site", site);
-  eleventyConfig.addGlobalData("links", () => readJson("links").links.filter((l) => l.url));
+  eleventyConfig.addGlobalData("links", () => activeLinks(readJson("links").links));
   eleventyConfig.addGlobalData("i18n", () => readJson("i18n"));
   eleventyConfig.addGlobalData("concerts", () => loadConcerts({ siteUrl: site().url }));
   // Une page par concert et par langue

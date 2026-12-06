@@ -50,6 +50,10 @@ permalink: /a-propos/
     {{ site.asso.legalName }} · numéro d'entreprise {{ site.asso.enterpriseNumber }}<br>
     Siège social : {{ site.asso.seat }}<br>
     Ce site n'utilise pas de cookies.
+    {%- if site.goatcounter %}
+    Nous comptons les visites de façon anonyme avec <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>
+    (aucun cookie, aucune donnée personnelle conservée).
+    {%- endif %}
   </p>
 
   <figure class="photo">

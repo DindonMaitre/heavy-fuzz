@@ -58,6 +58,8 @@ jobs:
           # Adresse publique (https://heavyfuzz.be ou https://xxx.github.io/depot)
           SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
           PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
+          # Statistiques : nom du compte GoatCounter (variable « GOATCOUNTER » du dépôt, ex. heavyfuzz)
+          GOATCOUNTER: ${{ vars.GOATCOUNTER }}
 
       - name: Préparer la mise en ligne
         uses: actions/upload-pages-artifact@v3

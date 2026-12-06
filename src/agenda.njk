@@ -1,11 +1,17 @@
 ---
 layout: base.njk
-title: Agenda
-description: Tous les concerts Heavy Fuzz à venir à Namur et en Wallonie, et les concerts passés.
-permalink: /agenda/
+pageKey: agenda
+pagination:
+  data: langs
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ pages.agenda.urls[lang] }}"
+eleventyComputed:
+  title: "{{ i18n[lang].agenda }}"
+  description: "{{ pages.agenda.description[lang] }}"
 ---
-{%- set t = i18n.fr -%}
-{%- set lang = "fr" -%}
+{%- set t = i18n[lang] -%}
 <div class="wrap">
   <h1 class="page-title">{{ t.upcoming }}</h1>
 
@@ -35,9 +41,9 @@ permalink: /agenda/
     <ul class="gallery">
       {%- for c in concerts.past %}
       <li>
-        <a href="{{ c.url }}">
+        <a href="{{ c.urls[lang] }}">
           {%- if c.poster %}{% image c.poster, "", "(min-width: 760px) 200px, 45vw", "", false, [400] %}{% endif %}
-          <span class="gallery__caption"><strong>{{ c.summary }}</strong><br>{{ c.startUtc | date("fr-BE", "compact") }} · {{ c.venue.name }}</span>
+          <span class="gallery__caption"><strong>{{ c.summary }}</strong><br>{{ c.startUtc | date(t.locale, "compact") }} · {{ c.venue.name }}</span>
         </a>
       </li>
       {%- endfor %}

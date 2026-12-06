@@ -2,9 +2,15 @@
 layout: base.njk
 hideNav: true
 bodyClass: home
+pageKey: home
+pagination:
+  data: langs
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ pages.home.urls[lang] }}"
 ---
-{%- set t = i18n.fr -%}
-{%- set lang = "fr" -%}
+{%- set t = i18n[lang] -%}
 <header class="hero">
   <div class="hero__photo">
     {% image "/assets/img/live-joachim-shootmeagain.jpg", "", "100vw", "", true, [800, 1600] %}
@@ -13,9 +19,9 @@ bodyClass: home
     <h1 class="hero__logo">
       {% image "/assets/img/logo-dark.png", "Heavy Fuzz", "(min-width: 600px) 300px, 70vw", "", true, [300, 600] %}
     </h1>
-    <p class="hero__tagline">{{ site.tagline.fr }}</p>
+    <p class="hero__tagline">{{ site.tagline | tr(lang) }}</p>
   </div>
-  <p class="hero__credit"><a href="{{ site.photoCredit.url }}">{{ site.photoCredit.text }}</a></p>
+  <p class="hero__credit"><a href="{{ site.photoCredit.url }}">{{ t.photoBy }}{{ t.colon }} Joachim – Shoot Me Again</a></p>
 </header>
 
 <div class="wrap wrap--narrow">
@@ -33,7 +39,7 @@ bodyClass: home
     <h2 id="liens" class="section-title">{{ t.allLinks }}</h2>
     <ul class="links">
       {%- for l in links %}
-      <li><a class="link" href="{{ l.url }}">{% icon l.icon %}<span>{{ l.label }}</span>{% icon "arrow", "icon icon--end" %}</a></li>
+      <li><a class="link" href="{{ l.url | tr(lang) }}">{% icon l.icon %}<span>{{ l.label | tr(lang) }}</span>{% icon "arrow", "icon icon--end" %}</a></li>
       {%- endfor %}
     </ul>
   </section>

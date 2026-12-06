@@ -247,6 +247,10 @@ a:hover { color: var(--creme); }
 }
 
 /* ---------- Page newsletter ---------- */
+.nl-success { padding: 1.2rem 1.2rem 1rem; border-radius: var(--radius); background: rgba(195,142,64,.12); border: 2px solid var(--ocre); text-align: left; color: var(--creme); }
+.nl-success:focus { outline: none; }
+.nl-success p { margin: 0; }
+.nl-success__title { font: 900 2rem/1 var(--titre); text-transform: uppercase; color: var(--ocre-clair); margin-bottom: .5rem !important; }
 .nl-card {
   position: relative; margin: 2.5rem 0 3rem; padding: 2rem 1.4rem 1.6rem; text-align: center;
   background: radial-gradient(120% 80% at 50% 0%, rgba(155,79,150,.28), transparent 60%), var(--noir-2);

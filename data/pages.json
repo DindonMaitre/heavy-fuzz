@@ -84,6 +84,12 @@
       "en": "You'll get an e-mail to confirm your subscription: remember to click the link (and check your spam folder).",
       "nl": "Je krijgt een mail om je inschrijving te bevestigen: vergeet niet op de link te klikken (en kijk ook in je spam)."
     },
+    "successTitle": { "fr": "Presque fini !", "en": "Almost there!", "nl": "Bijna klaar!" },
+    "successText": {
+      "fr": "On vient de t'envoyer un e-mail : clique sur le lien qu'il contient pour confirmer ton inscription. Pas reçu ? Regarde dans tes spams.",
+      "en": "We just sent you an e-mail: click the link inside to confirm your subscription. Nothing? Check your spam folder.",
+      "nl": "We hebben je net een mail gestuurd: klik op de link om je inschrijving te bevestigen. Niets ontvangen? Kijk in je spam."
+    },
     "privacy": {
       "fr": "Ton adresse sert uniquement à t'envoyer la newsletter Heavy Fuzz. Elle est gérée par notre prestataire Brevo, n'est jamais revendue, et tu peux te désinscrire à tout moment via le lien en bas de chaque e-mail.",
       "en": "Your address is only used to send you the Heavy Fuzz newsletter. It is handled by our provider Brevo, never sold, and you can unsubscribe at any time with the link at the bottom of every e-mail.",

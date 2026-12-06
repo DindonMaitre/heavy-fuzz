@@ -28,7 +28,12 @@ eleventyComputed:
       {%- endfor %}
     </ul>
 
-    <form class="nl-form" method="POST" action="{{ site.newsletterForm }}">
+    <div class="nl-success" id="nl-success" hidden tabindex="-1">
+      <p class="nl-success__title">{{ n.successTitle | tr(lang) }}</p>
+      <p>{{ n.successText | tr(lang) }}</p>
+    </div>
+
+    <form class="nl-form" id="nl-form" method="POST" action="{{ site.newsletterForm }}">
       <label class="nl-form__label" for="nl-email">{{ n.emailLabel | tr(lang) }}</label>
       <div class="nl-form__row">
         <input class="nl-form__input" type="email" id="nl-email" name="EMAIL" autocomplete="email" inputmode="email" required placeholder="{{ n.emailPlaceholder | tr(lang) }}">
@@ -44,3 +49,17 @@ eleventyComputed:
     <p class="nl-card__privacy">{{ n.privacy | tr(lang) }}</p>
   </section>
 </div>
+<script>
+  // Envoi sans quitter la page (sinon, le formulaire part normalement vers Brevo)
+  (function () {
+    var form = document.getElementById("nl-form"), ok = document.getElementById("nl-success");
+    if (!form || !window.fetch || !window.FormData) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = form.querySelector("button"); btn.disabled = true;
+      fetch(form.action, { method: "POST", mode: "no-cors", body: new FormData(form) })
+        .then(function () { form.hidden = true; ok.hidden = false; ok.focus(); })
+        .catch(function () { form.submit(); });
+    });
+  })();
+</script>

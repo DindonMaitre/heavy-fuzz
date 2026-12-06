@@ -48,6 +48,10 @@ eleventyComputed:
     {{ site.asso.legalName }} · {{ a.enterpriseNumber | tr(lang) }} {{ site.asso.enterpriseNumber }}<br>
     {{ a.seat | tr(lang) }}{{ t.colon }} {{ site.asso.seat }}<br>
     {{ a.noCookies | tr(lang) }}
+    {%- if site.goatcounter %}
+    {{ a.stats | tr(lang) }} <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>
+    {{ a.statsNote | tr(lang) }}
+    {%- endif %}
   </p>
 
   <figure class="photo">

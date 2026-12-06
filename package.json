@@ -7,7 +7,7 @@
     "build": "eleventy",
     "sync": "node scripts/sync-calendar.mjs",
     "logo": "node scripts/prepare-logo.mjs",
-    "test": "node --test tests/calendar.test.mjs"
+    "test": "node --test tests/calendar.test.mjs tests/settings.test.mjs"
   },
   "license": "ISC",
   "type": "module",

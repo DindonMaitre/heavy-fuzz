@@ -44,6 +44,8 @@
     "enterpriseNumber": { "fr": "numéro d'entreprise", "en": "company number", "nl": "ondernemingsnummer" },
     "seat": { "fr": "Siège social", "en": "Registered office", "nl": "Maatschappelijke zetel" },
     "noCookies": { "fr": "Ce site n'utilise pas de cookies.", "en": "This website does not use cookies.", "nl": "Deze website gebruikt geen cookies." },
+    "stats": { "fr": "Nous comptons les visites de façon anonyme avec", "en": "We count visits anonymously with", "nl": "We tellen bezoeken anoniem met" },
+    "statsNote": { "fr": "(aucun cookie, aucune donnée personnelle conservée).", "en": "(no cookies, no personal data stored).", "nl": "(geen cookies, geen persoonsgegevens bewaard)." },
     "photoAlt": {
       "fr": "Deux guitaristes sur scène sous des lumières orange",
       "en": "Two guitarists on stage under orange lights",

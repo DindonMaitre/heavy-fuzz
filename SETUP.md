@@ -154,6 +154,34 @@ Champs reconnus (majuscules et accents sans importance) : `Line-up`, `Portes`, `
 
 Les événements datés d'avant le 1er décembre 2024 sont ignorés.
 
+## 7. Statistiques de visite GoatCounter (optionnel, ≈ 5 min)
+
+GoatCounter compte les visites sans cookies ni données personnelles : pas besoin de bandeau cookies.
+C'est gratuit pour un site associatif.
+
+1. Crée un compte sur <https://www.goatcounter.com/signup>. Le champ **Code** donne l'adresse du tableau de bord :
+   `heavyfuzz` → `https://heavyfuzz.goatcounter.com`.
+2. Sur GitHub : **Settings** → **Secrets and variables** → **Actions** → onglet **Variables** → **New repository variable** :
+   nom `GOATCOUNTER`, valeur `heavyfuzz` (le code choisi à l'étape 1).
+3. Relance une mise à jour : **Actions** → **Mise à jour du site** → **Run workflow**.
+
+Les visites apparaissent ensuite sur `https://heavyfuzz.goatcounter.com`. La page « À propos » mentionne
+automatiquement les statistiques. Pour les couper, supprime la variable et relance une mise à jour.
+
+## 8. Boutons newsletter, boutique merch et playlist
+
+Ces trois boutons de la page d'accueil restent cachés tant que leur adresse est vide.
+Pour les afficher, ouvre `data/links.json` sur GitHub (icône crayon ✏️) et colle l'adresse entre les guillemets de `"url": ""` :
+
+| Bouton | Adresse à coller | Exemple |
+|---|---|---|
+| Newsletter | page d'inscription (Brevo, Mailchimp, Substack…) | `https://…` |
+| Boutique merch | page de la boutique (Big Cartel, Shopify, Bandcamp…) | `https://heavyfuzz.bigcartel.com` |
+| Playlist | Spotify : playlist → **⋯** → **Partager** → **Copier le lien** (ou lien YouTube) | `https://open.spotify.com/playlist/…` |
+
+Enregistre (**Commit changes**) : le site se met à jour tout seul en quelques minutes.
+Une adresse doit commencer par `https://` ; sinon la mise à jour s'arrête et l'onglet **Actions** indique quel bouton corriger.
+
 ---
 
 ## Aide-mémoire
@@ -171,3 +199,4 @@ Les événements datés d'avant le 1er décembre 2024 sont ignorés.
 |---|---|---|---|
 | `ICAL_URL` | onglet *Secrets* (ou *Variables* pour une adresse publique) | adresse iCal du Google Agenda (étape 6) | non (sinon seul `events.manual.json` est utilisé) |
 | `SITE_URL` | onglet *Variables* | `https://heavyfuzz.be` | non (détectée automatiquement) |
+| `GOATCOUNTER` | onglet *Variables* | code du compte GoatCounter, ex. `heavyfuzz` (étape 7) | non (sinon pas de statistiques) |

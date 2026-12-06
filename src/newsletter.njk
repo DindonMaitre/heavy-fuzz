@@ -1,0 +1,46 @@
+---
+layout: base.njk
+pageKey: newsletter
+bodyClass: newsletter
+pagination:
+  data: langs
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ pages.newsletter.urls[lang] }}"
+eleventyComputed:
+  title: "{{ pages.newsletter.title[lang] }}"
+  description: "{{ pages.newsletter.description[lang] }}"
+---
+{#- Inscription à la newsletter : le formulaire est envoyé directement à Brevo (data/site.json → newsletterForm) -#}
+{%- set n = pages.newsletter -%}
+<div class="wrap wrap--narrow">
+  <section class="nl-card" aria-labelledby="nl-title">
+    <div class="nl-card__emblem">
+      {% image "/assets/img/emblem-dark.png", "", "160px", "", true, [160, 320] %}
+    </div>
+    <p class="nl-card__kicker">{{ n.kicker | tr(lang) }}</p>
+    <h1 id="nl-title" class="nl-card__title">{{ n.title | tr(lang) }} <span>Heavy Fuzz</span></h1>
+    <p class="nl-card__intro">{{ n.intro | tr(lang) }}</p>
+    <ul class="nl-card__points">
+      {%- for p in n.points[lang] %}
+      <li>{{ p }}</li>
+      {%- endfor %}
+    </ul>
+
+    <form class="nl-form" method="POST" action="{{ site.newsletterForm }}">
+      <label class="nl-form__label" for="nl-email">{{ n.emailLabel | tr(lang) }}</label>
+      <div class="nl-form__row">
+        <input class="nl-form__input" type="email" id="nl-email" name="EMAIL" autocomplete="email" inputmode="email" required placeholder="{{ n.emailPlaceholder | tr(lang) }}">
+        <button class="btn btn--primary nl-form__submit" type="submit">{{ n.submit | tr(lang) }}</button>
+      </div>
+      {#- Champ piège anti-robots de Brevo : doit rester vide et invisible #}
+      <input class="nl-form__trap" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="fr">
+      <input type="hidden" name="html_type" value="simple">
+      <p class="nl-form__note">{{ n.confirmNote | tr(lang) }}</p>
+    </form>
+
+    <p class="nl-card__privacy">{{ n.privacy | tr(lang) }}</p>
+  </section>
+</div>

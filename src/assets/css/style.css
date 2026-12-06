@@ -245,3 +245,35 @@ a:hover { color: var(--creme); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ---------- Page newsletter ---------- */
+.nl-card {
+  position: relative; margin: 2.5rem 0 3rem; padding: 2rem 1.4rem 1.6rem; text-align: center;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(155,79,150,.28), transparent 60%), var(--noir-2);
+  border: 1px solid var(--noir-3); border-radius: calc(var(--radius) * 1.5);
+  box-shadow: 0 20px 50px rgba(0,0,0,.45);
+}
+.nl-card__emblem { width: 140px; margin: -4.2rem auto .4rem; filter: drop-shadow(0 8px 20px rgba(0,0,0,.6)); }
+.nl-card__kicker { margin: 0; color: var(--violet-clair); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+.nl-card__title {
+  margin: .3rem 0 .8rem; font: 900 clamp(2.4rem, 10vw, 3.6rem)/.95 var(--titre); text-transform: uppercase;
+  color: var(--creme); text-shadow: 4px 4px 0 var(--ocre);
+}
+.nl-card__title span { display: block; color: var(--ocre-clair); text-shadow: 4px 4px 0 #000; }
+.nl-card__intro { margin: 0 auto 1rem; max-width: 36ch; color: var(--creme); font-size: 1.05rem; }
+.nl-card__points { list-style: none; padding: 0; margin: 0 auto 1.6rem; display: grid; gap: .45rem; max-width: 34ch; text-align: left; color: var(--creme-2); }
+.nl-card__points li { padding-left: 1.6rem; position: relative; }
+.nl-card__points li::before { content: "⚡"; position: absolute; left: 0; color: var(--ocre); }
+.nl-form { text-align: left; }
+.nl-form__label { display: block; margin-bottom: .4rem; font-weight: 700; color: var(--creme); }
+.nl-form__row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.nl-form__input {
+  flex: 1 1 220px; min-height: 52px; padding: .7rem 1.1rem; border-radius: 999px;
+  border: 2px solid var(--noir-3); background: var(--noir); color: var(--creme); font: 500 1rem var(--texte);
+}
+.nl-form__input::placeholder { color: #8d8278; }
+.nl-form__input:focus { outline: none; border-color: var(--ocre); box-shadow: 0 0 0 3px rgba(195,142,64,.25); }
+.nl-form__submit { flex: 1 1 160px; min-height: 52px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.nl-form__trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.nl-form__note { margin: .8rem 0 0; font-size: .85rem; color: var(--creme-2); }
+.nl-card__privacy { margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--noir-3); font-size: .75rem; color: #9b9086; text-align: left; }

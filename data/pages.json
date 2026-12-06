@@ -1,5 +1,5 @@
 {
-  "_aide": "Pages traduites (accueil, agenda, à propos) : adresse, titre et description par langue. Les textes marqués « _a_relire » sont des traductions à faire relire.",
+  "_aide": "Pages traduites (accueil, agenda, à propos, newsletter) : adresse, titre et description par langue. Les textes marqués « _a_relire » sont des traductions à faire relire.",
   "home": {
     "urls": { "fr": "/", "en": "/en/", "nl": "/nl/" }
   },
@@ -50,6 +50,44 @@
       "fr": "Deux guitaristes sur scène sous des lumières orange",
       "en": "Two guitarists on stage under orange lights",
       "nl": "Twee gitaristen op het podium onder oranje licht"
+    }
+  },
+  "newsletter": {
+    "urls": { "fr": "/newsletter/", "en": "/en/newsletter/", "nl": "/nl/nieuwsbrief/" },
+    "_a_relire": "Traductions EN/NL à faire relire.",
+    "title": { "fr": "Newsletter", "en": "Newsletter", "nl": "Nieuwsbrief" },
+    "description": {
+      "fr": "Inscris-toi à la newsletter Heavy Fuzz : les prochains concerts stoner, psyché et doom à Namur et en Wallonie, directement dans ta boîte mail.",
+      "en": "Sign up for the Heavy Fuzz newsletter: upcoming stoner, psych and doom gigs in Namur and Wallonia, straight to your inbox.",
+      "nl": "Schrijf je in op de Heavy Fuzz-nieuwsbrief: de komende stoner-, psych- en doomconcerten in Namen en Wallonië, rechtstreeks in je mailbox."
+    },
+    "kicker": {
+      "fr": "Ne rate plus aucun concert",
+      "en": "Never miss a gig",
+      "nl": "Mis geen enkel concert meer"
+    },
+    "intro": {
+      "fr": "Les prochains concerts stoner, psyché et doom à Namur et en Wallonie, directement dans ta boîte mail. Un e-mail par concert, pas de spam.",
+      "en": "Upcoming stoner, psych and doom gigs in Namur and Wallonia, straight to your inbox. One e-mail per gig, no spam.",
+      "nl": "De komende stoner-, psych- en doomconcerten in Namen en Wallonië, rechtstreeks in je mailbox. Eén mail per concert, geen spam."
+    },
+    "points": {
+      "fr": ["Les dates et line-ups dès l'annonce", "Le lien billetterie avant tout le monde", "Désinscription en un clic, quand tu veux"],
+      "en": ["Dates and line-ups as soon as they're announced", "The ticket link before anyone else", "Unsubscribe in one click, any time"],
+      "nl": ["Data en line-ups zodra ze bekend zijn", "De ticketlink vóór iedereen", "Met één klik uitschrijven, wanneer je wil"]
+    },
+    "emailLabel": { "fr": "Ton adresse e-mail", "en": "Your e-mail address", "nl": "Je e-mailadres" },
+    "emailPlaceholder": { "fr": "prenom@exemple.be", "en": "name@example.com", "nl": "naam@voorbeeld.be" },
+    "submit": { "fr": "Je m'inscris", "en": "Sign me up", "nl": "Schrijf me in" },
+    "confirmNote": {
+      "fr": "Tu vas recevoir un e-mail pour confirmer ton inscription : pense à cliquer sur le lien (et à regarder dans tes spams).",
+      "en": "You'll get an e-mail to confirm your subscription: remember to click the link (and check your spam folder).",
+      "nl": "Je krijgt een mail om je inschrijving te bevestigen: vergeet niet op de link te klikken (en kijk ook in je spam)."
+    },
+    "privacy": {
+      "fr": "Ton adresse sert uniquement à t'envoyer la newsletter Heavy Fuzz. Elle est gérée par notre prestataire Brevo, n'est jamais revendue, et tu peux te désinscrire à tout moment via le lien en bas de chaque e-mail.",
+      "en": "Your address is only used to send you the Heavy Fuzz newsletter. It is handled by our provider Brevo, never sold, and you can unsubscribe at any time with the link at the bottom of every e-mail.",
+      "nl": "Je adres wordt alleen gebruikt om je de Heavy Fuzz-nieuwsbrief te sturen. Het wordt beheerd door onze dienstverlener Brevo, nooit doorverkocht, en je kan je op elk moment uitschrijven via de link onderaan elke mail."
     }
   }
 }

@@ -24,6 +24,8 @@
     "text": "Photo : Joachim – Shoot Me Again",
     "url": "https://www.shootmeagain.com"
   },
+  "newsletterForm": "https://c2ca7f5a.sibforms.com/serve/MUIFAH8hzzsHU2fFW0uchvhjQWwuN4jdmaFGzMAOGi0wlrlUlKwgjl-Vk9-wZP5-IGpJMkF6mlx69f-XdFOOMARVv55N17DVq9Z5XU_MI9JRUioqOFJ9_XKyBxMlXxSd50trIVyvjW-rwxXGEFQvGByaz0HTKyS8gvHTQRjGiQauStUvGxw81nLKdOIzCbXRurHgcGkt2TLxqG-ggQ==",
+  "_newsletterForm_aide": "Adresse du formulaire d'inscription Brevo (Brevo → Formulaires → heavyfuzz.be → Partager → HTML simple : valeur action du <form>). Utilisée par la page /newsletter/.",
   "goatcounter": "heavyfuzz",
   "_goatcounter_aide": "TODO stats : nom du compte GoatCounter (ex. \"heavyfuzz\" pour heavyfuzz.goatcounter.com ; l'adresse complète marche aussi). Vide = pas de statistiques. Peut aussi se régler sans toucher au code avec la variable GOATCOUNTER du dépôt (voir SETUP.md, section 7).",
   "timezone": "Europe/Brussels"

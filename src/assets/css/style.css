@@ -226,6 +226,7 @@ a:hover { color: var(--creme); }
 .footer__social { display: flex; justify-content: center; gap: 1.25rem; }
 .footer__social a { color: var(--ocre); padding: .4rem; }
 .footer__credit { font-size: .8rem; }
+.footer__langs a[aria-current="page"] { color: var(--ocre); text-decoration: none; font-weight: 700; }
 
 /* ---------- Écrans plus larges ---------- */
 @media (min-width: 760px) {

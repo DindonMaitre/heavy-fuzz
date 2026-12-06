@@ -40,7 +40,10 @@
     "photoBy": "Photo",
     "followUs": "Suivez-nous",
     "allLinks": "Tous nos liens",
-    "colon": " :"
+    "colon": " :",
+    "skipToContent": "Aller au contenu",
+    "mainNav": "Navigation principale",
+    "languages": "Langue"
   },
   "en": {
     "locale": "en-GB",
@@ -82,7 +85,10 @@
     "photoBy": "Photo",
     "followUs": "Follow us",
     "allLinks": "All our links",
-    "colon": ":"
+    "colon": ":",
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "languages": "Language"
   },
   "nl": {
     "locale": "nl-BE",
@@ -124,7 +130,10 @@
     "photoBy": "Foto",
     "followUs": "Volg ons",
     "allLinks": "Al onze links",
-    "colon": ":"
+    "colon": ":",
+    "skipToContent": "Naar de inhoud",
+    "mainNav": "Hoofdnavigatie",
+    "languages": "Taal"
   },
   "priceLabels": {
     "_aide": "Traduction des noms de tarifs courants (clé = libellé en minuscules).",

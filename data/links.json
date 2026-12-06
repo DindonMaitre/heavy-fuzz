@@ -8,7 +8,7 @@
     {"label": {"fr": "S'abonner à nos concerts", "en": "Subscribe to our gigs", "nl": "Abonneer je op onze concerten"}, "url": {"fr": "/agenda/#abonnement", "en": "/en/gigs/#abonnement", "nl": "/nl/agenda/#abonnement"}, "icon": "bell"},
     {"label": "Newsletter", "url": "", "icon": "newsletter", "_todo": "TODO : adresse du formulaire d'inscription (Brevo, Mailchimp, Substack…), commence par https://"},
     {"label": {"fr": "Boutique merch", "en": "Merch shop", "nl": "Merchshop"}, "url": "", "icon": "shop", "_todo": "TODO : adresse de la boutique (Big Cartel, Shopify, Bandcamp merch…), commence par https://"},
-    {"label": "Playlist", "url": "", "icon": "music", "_todo": "TODO : adresse de la playlist (Spotify : Partager → Copier le lien ; ou YouTube), commence par https://"},
+    {"label": "Playlist", "url": "https://open.spotify.com/playlist/7k7MujGmLvtfuPGBGHXTSO", "icon": "music"},
     {"label": {"fr": "Booking : proposer un groupe", "en": "Booking: suggest a band", "nl": "Booking: een band voorstellen"}, "url": {"fr": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20proposition%20de%20groupe", "en": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20band%20suggestion", "nl": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20voorstel%20van%20een%20band"}, "icon": "mic"},
     {"label": "Contact", "url": "mailto:contact.heavyfuzz@gmail.com", "icon": "mail"}
   ]

@@ -24,7 +24,7 @@
     "text": "Photo : Joachim – Shoot Me Again",
     "url": "https://www.shootmeagain.com"
   },
-  "goatcounter": "",
+  "goatcounter": "heavyfuzz",
   "_goatcounter_aide": "TODO stats : nom du compte GoatCounter (ex. \"heavyfuzz\" pour heavyfuzz.goatcounter.com ; l'adresse complète marche aussi). Vide = pas de statistiques. Peut aussi se régler sans toucher au code avec la variable GOATCOUNTER du dépôt (voir SETUP.md, section 7).",
   "timezone": "Europe/Brussels"
 }

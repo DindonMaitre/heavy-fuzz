@@ -1,15 +1,15 @@
 {
-  "_aide": "Boutons de la page d'accueil, dans l'ordre d'affichage. Un bouton dont l'adresse (url) est vide n'est pas affiché. Une adresse doit commencer par https://, mailto: ou / (sinon la mise à jour du site s'arrête avec un message d'erreur). Icônes possibles : ticket, instagram, facebook, calendar, bell, mail, mic, shop, music, newsletter.",
+  "_aide": "Boutons de la page d'accueil, dans l'ordre d'affichage. Un bouton dont l'adresse (url) est vide n'est pas affiché. Une adresse doit commencer par https://, mailto: ou / (sinon la mise à jour du site s'arrête avec un message d'erreur). Icônes possibles : ticket, instagram, facebook, calendar, bell, mail, mic, shop, music, newsletter. Libellé et adresse : un simple texte (identique dans toutes les langues) ou {\"fr\", \"en\", \"nl\"}.",
   "links": [
-    { "label": "Billetterie (Billetweb)", "url": "https://www.billetweb.fr/multi_event.php?user=242548", "icon": "ticket" },
-    { "label": "Instagram", "url": "https://www.instagram.com/heavy.fuzz/", "icon": "instagram" },
-    { "label": "Facebook", "url": "https://www.facebook.com/profile.php?id=61570221584729", "icon": "facebook" },
-    { "label": "Agenda complet", "url": "/agenda/", "icon": "calendar" },
-    { "label": "S'abonner à nos concerts", "url": "/agenda/#abonnement", "icon": "bell" },
-    { "label": "Newsletter", "url": "", "icon": "newsletter", "_todo": "TODO : adresse du formulaire d'inscription (Brevo, Mailchimp, Substack…), commence par https://" },
-    { "label": "Boutique merch", "url": "", "icon": "shop", "_todo": "TODO : adresse de la boutique (Big Cartel, Shopify, Bandcamp merch…), commence par https://" },
-    { "label": "Playlist", "url": "", "icon": "music", "_todo": "TODO : adresse de la playlist (Spotify : Partager → Copier le lien ; ou YouTube), commence par https://" },
-    { "label": "Booking : proposer un groupe", "url": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20proposition%20de%20groupe", "icon": "mic" },
-    { "label": "Contact", "url": "mailto:contact.heavyfuzz@gmail.com", "icon": "mail" }
+    {"label": {"fr": "Billetterie (Billetweb)", "en": "Tickets (Billetweb)", "nl": "Tickets (Billetweb)"}, "url": "https://www.billetweb.fr/multi_event.php?user=242548", "icon": "ticket"},
+    {"label": "Instagram", "url": "https://www.instagram.com/heavy.fuzz/", "icon": "instagram"},
+    {"label": "Facebook", "url": "https://www.facebook.com/profile.php?id=61570221584729", "icon": "facebook"},
+    {"label": {"fr": "Agenda complet", "en": "All gigs", "nl": "Volledige agenda"}, "url": {"fr": "/agenda/", "en": "/en/gigs/", "nl": "/nl/agenda/"}, "icon": "calendar"},
+    {"label": {"fr": "S'abonner à nos concerts", "en": "Subscribe to our gigs", "nl": "Abonneer je op onze concerten"}, "url": {"fr": "/agenda/#abonnement", "en": "/en/gigs/#abonnement", "nl": "/nl/agenda/#abonnement"}, "icon": "bell"},
+    {"label": "Newsletter", "url": "", "icon": "newsletter", "_todo": "TODO : adresse du formulaire d'inscription (Brevo, Mailchimp, Substack…), commence par https://"},
+    {"label": {"fr": "Boutique merch", "en": "Merch shop", "nl": "Merchshop"}, "url": "", "icon": "shop", "_todo": "TODO : adresse de la boutique (Big Cartel, Shopify, Bandcamp merch…), commence par https://"},
+    {"label": "Playlist", "url": "", "icon": "music", "_todo": "TODO : adresse de la playlist (Spotify : Partager → Copier le lien ; ou YouTube), commence par https://"},
+    {"label": {"fr": "Booking : proposer un groupe", "en": "Booking: suggest a band", "nl": "Booking: een band voorstellen"}, "url": {"fr": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20proposition%20de%20groupe", "en": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20band%20suggestion", "nl": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20voorstel%20van%20een%20band"}, "icon": "mic"},
+    {"label": "Contact", "url": "mailto:contact.heavyfuzz@gmail.com", "icon": "mail"}
   ]
 }

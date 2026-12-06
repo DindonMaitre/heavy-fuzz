@@ -3,6 +3,11 @@
 {%- set t = i18n[lang] -%}
 {%- set pageTitle = (title + " · " + site.name) if title else (site.name + " · " + (site.tagline | tr(lang))) -%}
 {%- set pageDesc = description or (site.tagline | tr(lang)) -%}
+{#- Adresses de cette page dans chaque langue (pages traduites et fiches concert) -#}
+{%- if pageKey -%}{%- set alternates = pages[pageKey].urls -%}
+{%- elif item and item.concert -%}{%- set alternates = item.concert.urls -%}
+{%- else -%}{%- set alternates = false -%}{%- endif -%}
+{%- set u = pages | pageUrls(lang) -%}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
@@ -12,10 +17,11 @@
   <meta name="description" content="{{ pageDesc }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta name="theme-color" content="#1D1D1D">
-  {%- if item and item.concert %}
-  {%- for l, u in item.concert.urls %}
-  <link rel="alternate" hreflang="{{ l }}" href="{{ site.url }}{{ u }}">
+  {%- if alternates %}
+  {%- for l, href in alternates %}
+  <link rel="alternate" hreflang="{{ l }}" href="{{ site.url }}{{ href }}">
   {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ alternates.fr }}">
   {%- endif %}
 
   {#- Partage (Facebook, WhatsApp, Instagram…) #}
@@ -39,17 +45,17 @@
   {%- endif %}
 </head>
 <body class="{{ bodyClass }}">
-  <a class="skip" href="#contenu">{{ "Aller au contenu" if lang == "fr" else ("Skip to content" if lang == "en" else "Naar de inhoud") }}</a>
+  <a class="skip" href="#contenu">{{ t.skipToContent }}</a>
 
   {%- if not hideNav %}
   <header class="topbar">
-    <a class="topbar__logo" href="/" aria-label="{{ site.name }} – {{ t.home }}">
+    <a class="topbar__logo" href="{{ u.home }}" aria-label="{{ site.name }} – {{ t.home }}">
       {% image "/assets/img/emblem-dark.png", "", "44px", "", true, [88] %}
       <span>Heavy Fuzz</span>
     </a>
-    <nav aria-label="Navigation principale">
-      <a href="/agenda/"{% if page.url == "/agenda/" %} aria-current="page"{% endif %}>{{ t.agenda }}</a>
-      <a href="/a-propos/"{% if page.url == "/a-propos/" %} aria-current="page"{% endif %}>{{ t.about }}</a>
+    <nav aria-label="{{ t.mainNav }}">
+      <a href="{{ u.agenda }}"{% if page.url == u.agenda %} aria-current="page"{% endif %}>{{ t.agenda }}</a>
+      <a href="{{ u.about }}"{% if page.url == u.about %} aria-current="page"{% endif %}>{{ t.about }}</a>
     </nav>
   </header>
   {%- endif %}
@@ -65,8 +71,15 @@
       <a href="mailto:{{ site.email }}" aria-label="E-mail">{% icon "mail" %}</a>
     </p>
     <p>{{ site.asso.legalName }} · {{ site.asso.enterpriseNumber }} · {{ site.asso.seat }}</p>
-    <p><a href="/">{{ t.home }}</a> · <a href="/agenda/">{{ t.agenda }}</a> · <a href="/a-propos/">{{ t.about }}</a></p>
-    <p class="footer__credit">{{ t.photoBy }} : <a href="{{ site.photoCredit.url }}">Joachim – Shoot Me Again</a></p>
+    <p><a href="{{ u.home }}">{{ t.home }}</a> · <a href="{{ u.agenda }}">{{ t.agenda }}</a> · <a href="{{ u.about }}">{{ t.about }}</a></p>
+    {%- if alternates %}
+    <p class="footer__langs" aria-label="{{ t.languages }}">
+      {%- for l, href in alternates %}
+      <a href="{{ href }}" hreflang="{{ l }}" lang="{{ l }}"{% if l == lang %} aria-current="page"{% endif %}>{{ i18n[l].langName }}</a>{% if not loop.last %} · {% endif %}
+      {%- endfor %}
+    </p>
+    {%- endif %}
+    <p class="footer__credit">{{ t.photoBy }}{{ t.colon }} <a href="{{ site.photoCredit.url }}">Joachim – Shoot Me Again</a></p>
   </footer>
 
   {%- if site.goatcounter %}

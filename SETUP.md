@@ -94,9 +94,65 @@ de `contact@heavyfuzz.be` vers `contact.heavyfuzz@gmail.com`.
 
 Puis remplace `contact.heavyfuzz@gmail.com` par `contact@heavyfuzz.be` dans `data/site.json` et `data/links.json`.
 
-## 6. Google Agenda (quand l'asso a validé le site)
+## 6. Google Agenda (quand l'asso a validé le site, ≈ 20 min)
 
-*Section complétée à l'étape suivante (création de l'agenda public, adresse iCal à mettre dans la variable `ICAL_URL` du dépôt).*
+Une fois branché, il suffit d'ajouter un événement dans l'agenda pour qu'il apparaisse sur le site (au plus tard 6 h après, ou tout de suite avec **Run workflow**). Les concerts déjà écrits dans `data/events.manual.json` restent affichés ; si un concert existe aux deux endroits (même date + même tête d'affiche), les champs remplis dans le fichier manuel ont la priorité.
+
+### 6a. Créer l'agenda
+
+Idéalement avec le compte Google **de l'asso** (`contact.heavyfuzz@gmail.com`), pour que l'agenda ne dépende pas d'une seule personne.
+
+1. Sur <https://calendar.google.com>, dans la colonne de gauche : **Autres agendas** → **+** → **Créer un agenda**.
+2. Nom : `Heavy Fuzz – Concerts`, fuseau horaire : **(GMT+01:00) Heure d'Europe centrale – Bruxelles** → **Créer un agenda**.
+3. Pour que les autres membres puissent ajouter des concerts : dans les paramètres de l'agenda → **Partager avec des personnes ou des groupes spécifiques** → **Ajouter des personnes** → droit **Apporter des modifications aux événements**.
+
+L'agenda peut rester **privé** : pas besoin de cocher « Rendre disponible publiquement ». Le site publie lui-même son propre agenda auquel le public peut s'abonner (`/agenda/#abonnement`).
+
+### 6b. Copier l'adresse iCal
+
+1. Agenda `Heavy Fuzz – Concerts` → **⋮** → **Paramètres et partage**.
+2. Descends jusqu'à **Intégrer l'agenda** → copie l'**Adresse secrète au format iCal** (elle se termine par `/basic.ics`).
+
+> ⚠️ Cette adresse donne accès à tout l'agenda : ne la colle nulle part ailleurs que dans GitHub (étape suivante). Si elle fuite, clique sur **Réinitialiser** à côté, puis remplace le secret GitHub par la nouvelle adresse.
+
+*(Si l'asso préfère un agenda public, l'**Adresse publique au format iCal** fonctionne aussi, à condition d'avoir coché « Rendre disponible publiquement ».)*
+
+### 6c. Donner l'adresse à GitHub
+
+1. Dépôt `heavy-fuzz` → **Settings** → **Secrets and variables** → **Actions** → onglet **Secrets** → **New repository secret**.
+2. *Name* : `ICAL_URL` — *Secret* : l'adresse copiée à l'étape 6b → **Add secret**.
+3. **Actions** → **Mise à jour du site** → **Run workflow**.
+4. Ouvre le « run » qui vient de démarrer : en bas de la page, un tableau **« 🎸 N concert(s) lus dans Google Agenda »** liste ce qui a été lu (date, lieu, affiche, billetterie) et ce qu'il faut vérifier.
+
+> Si la pastille devient rouge à l'étape « Synchroniser le Google Agenda », l'adresse est sans doute mal copiée. Rien n'est cassé : l'ancienne version du site reste en ligne.
+
+### 6d. Comment remplir un concert dans l'agenda
+
+| Dans Google Agenda | Sur le site |
+|---|---|
+| **Titre** : `Mr. Bison + Acid Talk` | tête d'affiche = `Mr. Bison`, line-up = les deux groupes |
+| Titre précédé de `[COMPLET]`, `[ANNULÉ]` ou `[REPORTÉ]` | bandeau de statut sur le concert |
+| **Date et heure** | date et heure de début (heure belge) ; heure de fin si elle est indiquée |
+| **Lieu** : `Le Belvédère` | reconnu automatiquement s'il figure dans `data/venues.json` (Belvédère, The Creed) ; sinon l'adresse est affichée telle quelle |
+| **Pièce jointe** (trombone) : l'affiche en JPG/PNG depuis Google Drive | affiche du concert ; le fichier Drive doit être partagé en **« Tous les utilisateurs disposant du lien »** |
+| **Description** : une info par ligne, sous la forme `Champ: valeur` | voir ci-dessous |
+
+Exemple de description :
+
+```
+Portes: 19h30
+Prix: Prévente 13€, Sur place 15€
+Billetterie: https://www.billetweb.fr/...
+Pour les fans de: Kyuss, Colour Haze
+Accroche: Heavy Fuzz Goes Psych!
+Description: Le trio grec revient à Namur...
+Description EN: The Greek trio is back in Namur...
+Description NL: Het Griekse trio is terug in Namen...
+```
+
+Champs reconnus (majuscules et accents sans importance) : `Line-up`, `Portes`, `Prix` (`gratuit` et `prix libre` sont compris), `Billetterie`, `Affiche` (lien, si pas de pièce jointe), `Statut`, `Partenaires`, `Accroche`, `Pour les fans de`, `Note`, `Description`, `Description EN`, `Description NL`. Sans champ `Description`, les lignes écrites librement (sans `Champ:`) servent de texte de présentation en français.
+
+Les événements datés d'avant le 1er décembre 2024 sont ignorés.
 
 ## 7. Statistiques de visite GoatCounter (optionnel, ≈ 5 min)
 
@@ -137,10 +193,10 @@ Une adresse doit commencer par `https://` ; sinon la mise à jour s'arrête et l
 | Tester le parseur | `npm test` |
 | Régénérer les logos | `npm run logo` |
 
-**Variables du dépôt** (Settings → Secrets and variables → Actions → onglet *Variables*) :
+**Réglages du dépôt** (Settings → Secrets and variables → Actions) :
 
-| Nom | Valeur | Obligatoire |
-|---|---|---|
-| `ICAL_URL` | adresse iCal publique du Google Agenda | non (sinon seul `events.manual.json` est utilisé) |
-| `SITE_URL` | `https://heavyfuzz.be` | non (détectée automatiquement) |
-| `GOATCOUNTER` | code du compte GoatCounter, ex. `heavyfuzz` | non (sinon pas de statistiques) |
+| Nom | Où | Valeur | Obligatoire |
+|---|---|---|---|
+| `ICAL_URL` | onglet *Secrets* (ou *Variables* pour une adresse publique) | adresse iCal du Google Agenda (étape 6) | non (sinon seul `events.manual.json` est utilisé) |
+| `SITE_URL` | onglet *Variables* | `https://heavyfuzz.be` | non (détectée automatiquement) |
+| `GOATCOUNTER` | onglet *Variables* | code du compte GoatCounter, ex. `heavyfuzz` (étape 7) | non (sinon pas de statistiques) |

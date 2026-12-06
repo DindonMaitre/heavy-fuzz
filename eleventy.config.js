@@ -53,6 +53,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("site", site);
   eleventyConfig.addGlobalData("links", () => activeLinks(readJson("links").links));
   eleventyConfig.addGlobalData("i18n", () => readJson("i18n"));
+  // Adresses et textes des pages traduites (accueil, agenda, à propos)
+  eleventyConfig.addGlobalData("pages", () => readJson("pages"));
   eleventyConfig.addGlobalData("concerts", () => loadConcerts({ siteUrl: site().url }));
   // Une page par concert et par langue
   eleventyConfig.addGlobalData("concertPages", () =>
@@ -81,6 +83,9 @@ export default function (eleventyConfig) {
   });
   // Texte traduit : objet {fr,en,nl} ou simple texte
   eleventyConfig.addFilter("tr", (v, lang) => (v && typeof v === "object" ? v[lang] || v.fr || "" : v || ""));
+  // Adresses des pages traduites dans une langue : { home: "/en/", agenda: "/en/gigs/", … }
+  eleventyConfig.addFilter("pageUrls", (pages, lang) =>
+    Object.fromEntries(Object.entries(pages).filter(([, p]) => p && p.urls).map(([k, p]) => [k, p.urls[lang]])));
   eleventyConfig.addFilter("jsonLd", (c, lang, s) => JSON.stringify(musicEventJsonLd(c, lang, s)).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("ics", (events, siteUrl, isFeed) => buildIcs(events, { siteUrl, isFeed }));
   // Liste compacte [adresse, fin] des concerts à venir non annulés (pour /next)

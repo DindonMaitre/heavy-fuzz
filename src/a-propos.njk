@@ -1,40 +1,38 @@
 ---
 layout: base.njk
-title: À propos
-description: Heavy Fuzz est une ASBL namuroise qui organise des concerts stoner, psyché, doom et heavy rock en Wallonie.
-permalink: /a-propos/
+pageKey: about
+pagination:
+  data: langs
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ pages.about.urls[lang] }}"
+eleventyComputed:
+  title: "{{ i18n[lang].about }}"
+  description: "{{ pages.about.description[lang] }}"
 ---
+{%- set t = i18n[lang] -%}
+{%- set a = pages.about -%}
 <div class="wrap wrap--narrow prose">
-  <h1 class="page-title">À propos</h1>
+  <h1 class="page-title">{{ t.about }}</h1>
 
-  {#- Texte PROVISOIRE rédigé pour la présentation à l'asso : à relire et à corriger #}
+  {#- Texte PROVISOIRE rédigé pour la présentation à l'asso : à relire et à corriger (dans data/pages.json) #}
   <p class="lead">
-    <strong>Bringing The Fuzz Next To You!</strong>
+    <strong>{{ site.slogan }}</strong>
   </p>
-  <p>
-    <strong>Heavy Fuzz</strong> est une association sans but lucratif (ASBL) née fin 2024,
-    portée par une équipe de bénévoles passionnés de musiques lourdes et planantes.
-  </p>
-  <p>
-    Notre idée est simple : faire venir près de chez nous les groupes de stoner, de rock
-    psychédélique, de doom, de sludge et de tout ce qui fait vibrer les amplis, qu'ils viennent
-    de Belgique ou d'ailleurs, et les faire jouer dans des salles à taille humaine.
-    Pour l'instant, ça se passe surtout à Namur, au Belvédère et au Creed.
-  </p>
-  <p>
-    Un groupe à nous proposer, envie de filer un coup de main lors d'un concert,
-    ou simplement une question ? Écrivez-nous !
-  </p>
+  {%- for para in a.intro[lang] %}
+  <p>{{ para | safe }}</p>
+  {%- endfor %}
 
-  <h2 class="section-title">Nous contacter</h2>
+  <h2 class="section-title">{{ a.contactTitle | tr(lang) }}</h2>
   <ul class="links">
     <li><a class="link" href="mailto:{{ site.email }}">{% icon "mail" %}<span>{{ site.email }}</span></a></li>
-    <li><a class="link" href="mailto:{{ site.email }}?subject=Booking%20-%20proposition%20de%20groupe">{% icon "mic" %}<span>Booking : proposer un groupe</span></a></li>
+    <li><a class="link" href="mailto:{{ site.email }}?subject={{ a.bookingSubject | tr(lang) | urlencode }}">{% icon "mic" %}<span>{{ a.booking | tr(lang) }}</span></a></li>
     <li><a class="link" href="{{ site.instagram }}">{% icon "instagram" %}<span>Instagram</span></a></li>
     <li><a class="link" href="{{ site.facebook }}">{% icon "facebook" %}<span>Facebook</span></a></li>
   </ul>
 
-  <h2 class="section-title">Nos salles partenaires</h2>
+  <h2 class="section-title">{{ a.venuesTitle | tr(lang) }}</h2>
   <ul class="venues">
     <li>
       <strong>Le Belvédère</strong> · Avenue Marie d'Artois 1, 5000 Namur<br>
@@ -45,19 +43,19 @@ permalink: /a-propos/
     </li>
   </ul>
 
-  <h2 class="section-title">Infos légales</h2>
+  <h2 class="section-title">{{ a.legalTitle | tr(lang) }}</h2>
   <p>
-    {{ site.asso.legalName }} · numéro d'entreprise {{ site.asso.enterpriseNumber }}<br>
-    Siège social : {{ site.asso.seat }}<br>
-    Ce site n'utilise pas de cookies.
+    {{ site.asso.legalName }} · {{ a.enterpriseNumber | tr(lang) }} {{ site.asso.enterpriseNumber }}<br>
+    {{ a.seat | tr(lang) }}{{ t.colon }} {{ site.asso.seat }}<br>
+    {{ a.noCookies | tr(lang) }}
     {%- if site.goatcounter %}
-    Nous comptons les visites de façon anonyme avec <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>
-    (aucun cookie, aucune donnée personnelle conservée).
+    {{ a.stats | tr(lang) }} <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>
+    {{ a.statsNote | tr(lang) }}
     {%- endif %}
   </p>
 
   <figure class="photo">
-    {% image "/assets/img/live-joachim-shootmeagain.jpg", "Deux guitaristes sur scène sous des lumières orange", "(min-width: 700px) 640px, 92vw" %}
-    <figcaption><a href="{{ site.photoCredit.url }}">{{ site.photoCredit.text }}</a></figcaption>
+    {% image "/assets/img/live-joachim-shootmeagain.jpg", a.photoAlt | tr(lang), "(min-width: 700px) 640px, 92vw" %}
+    <figcaption><a href="{{ site.photoCredit.url }}">{{ t.photoBy }}{{ t.colon }} Joachim – Shoot Me Again</a></figcaption>
   </figure>
 </div>

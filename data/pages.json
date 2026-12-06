@@ -1,0 +1,55 @@
+{
+  "_aide": "Pages traduites (accueil, agenda, à propos) : adresse, titre et description par langue. Les textes marqués « _a_relire » sont des traductions à faire relire.",
+  "home": {
+    "urls": { "fr": "/", "en": "/en/", "nl": "/nl/" }
+  },
+  "agenda": {
+    "urls": { "fr": "/agenda/", "en": "/en/gigs/", "nl": "/nl/agenda/" },
+    "description": {
+      "fr": "Tous les concerts Heavy Fuzz à venir à Namur et en Wallonie, et les concerts passés.",
+      "en": "All upcoming Heavy Fuzz gigs in Namur and Wallonia, plus past gigs.",
+      "nl": "Alle komende Heavy Fuzz-concerten in Namen en Wallonië, en de voorbije concerten."
+    }
+  },
+  "about": {
+    "urls": { "fr": "/a-propos/", "en": "/en/about/", "nl": "/nl/over-ons/" },
+    "_a_relire": "Le texte français est provisoire ; l'anglais et le néerlandais en sont une traduction à faire relire.",
+    "description": {
+      "fr": "Heavy Fuzz est une ASBL namuroise qui organise des concerts stoner, psyché, doom et heavy rock en Wallonie.",
+      "en": "Heavy Fuzz is a non-profit from Namur putting on stoner, psych, doom and heavy rock gigs in Wallonia.",
+      "nl": "Heavy Fuzz is een vzw uit Namen die stoner-, psych-, doom- en heavy-rockconcerten organiseert in Wallonië."
+    },
+    "intro": {
+      "fr": [
+        "<strong>Heavy Fuzz</strong> est une association sans but lucratif (ASBL) née fin 2024, portée par une équipe de bénévoles passionnés de musiques lourdes et planantes.",
+        "Notre idée est simple : faire venir près de chez nous les groupes de stoner, de rock psychédélique, de doom, de sludge et de tout ce qui fait vibrer les amplis, qu'ils viennent de Belgique ou d'ailleurs, et les faire jouer dans des salles à taille humaine. Pour l'instant, ça se passe surtout à Namur, au Belvédère et au Creed.",
+        "Un groupe à nous proposer, envie de filer un coup de main lors d'un concert, ou simplement une question ? Écrivez-nous !"
+      ],
+      "en": [
+        "<strong>Heavy Fuzz</strong> is a non-profit association (ASBL) founded in late 2024 and run by a team of volunteers who love heavy, trippy music.",
+        "Our idea is simple: bring stoner, psychedelic rock, doom, sludge and anything else that makes the amps rumble close to home, whether the bands come from Belgium or further afield, and have them play intimate venues. For now, it mostly happens in Namur, at the Belvédère and the Creed.",
+        "Got a band to suggest, want to lend a hand at a gig, or just have a question? Drop us a line!"
+      ],
+      "nl": [
+        "<strong>Heavy Fuzz</strong> is een vereniging zonder winstoogmerk (vzw, in het Frans ASBL), opgericht eind 2024 en gedragen door een ploeg vrijwilligers met een passie voor zware en zweverige muziek.",
+        "Ons idee is eenvoudig: bands uit de stoner, psychedelische rock, doom, sludge en alles wat de versterkers doet trillen naar onze buurt halen, of ze nu uit België komen of van verder, en ze laten spelen in zalen op mensenmaat. Voorlopig gebeurt dat vooral in Namen, in de Belvédère en in de Creed.",
+        "Een band om voor te stellen, zin om een handje te helpen tijdens een concert, of gewoon een vraag? Stuur ons een berichtje!"
+      ]
+    },
+    "contactTitle": { "fr": "Nous contacter", "en": "Contact us", "nl": "Contacteer ons" },
+    "booking": { "fr": "Booking : proposer un groupe", "en": "Booking: suggest a band", "nl": "Booking: een band voorstellen" },
+    "bookingSubject": { "fr": "Booking - proposition de groupe", "en": "Booking - band suggestion", "nl": "Booking - voorstel van een band" },
+    "venuesTitle": { "fr": "Nos salles partenaires", "en": "Our partner venues", "nl": "Onze partnerzalen" },
+    "legalTitle": { "fr": "Infos légales", "en": "Legal information", "nl": "Wettelijke informatie" },
+    "enterpriseNumber": { "fr": "numéro d'entreprise", "en": "company number", "nl": "ondernemingsnummer" },
+    "seat": { "fr": "Siège social", "en": "Registered office", "nl": "Maatschappelijke zetel" },
+    "noCookies": { "fr": "Ce site n'utilise pas de cookies.", "en": "This website does not use cookies.", "nl": "Deze website gebruikt geen cookies." },
+    "stats": { "fr": "Nous comptons les visites de façon anonyme avec", "en": "We count visits anonymously with", "nl": "We tellen bezoeken anoniem met" },
+    "statsNote": { "fr": "(aucun cookie, aucune donnée personnelle conservée).", "en": "(no cookies, no personal data stored).", "nl": "(geen cookies, geen persoonsgegevens bewaard)." },
+    "photoAlt": {
+      "fr": "Deux guitaristes sur scène sous des lumières orange",
+      "en": "Two guitarists on stage under orange lights",
+      "nl": "Twee gitaristen op het podium onder oranje licht"
+    }
+  }
+}

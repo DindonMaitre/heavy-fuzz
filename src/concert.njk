@@ -5,6 +5,7 @@ pagination:
   data: concertPages
   size: 1
   alias: item
+  addAllPagesToCollections: true
 permalink: "{{ item.concert.urls[item.lang] }}"
 eleventyComputed:
   lang: "{{ item.lang }}"
@@ -17,7 +18,7 @@ eleventyComputed:
 {%- set t = i18n[lang] -%}
 <div class="wrap concert" lang="{{ lang }}">
   <p class="crumbs">
-    <a href="/agenda/">{% icon "back" %}{{ t.backToAgenda }}</a>
+    <a href="{{ pages.agenda.urls[lang] }}">{% icon "back" %}{{ t.backToAgenda }}</a>
     <span class="langs" aria-label="{{ t.otherLanguages }}">
       {%- for l in langs %}
       <a href="{{ c.urls[l] }}" hreflang="{{ l }}" lang="{{ l }}"{% if l == lang %} aria-current="page"{% endif %}>{{ l | upper }}</a>

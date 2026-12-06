@@ -14,14 +14,10 @@ eleventyComputed:
 ---
 {#- Inscription à la newsletter : le formulaire est envoyé directement à Brevo (data/site.json → newsletterForm) -#}
 {%- set n = pages.newsletter -%}
-<div class="nl-page">
-  <div class="nl-page__photo" aria-hidden="true">
-    {% image "/assets/img/live-joachim-shootmeagain.jpg", "", "100vw", "", true, [800, 1600] %}
-  </div>
-  <div class="wrap wrap--narrow">
+<div class="wrap wrap--narrow">
   <section class="nl-card" aria-labelledby="nl-title">
     <div class="nl-card__emblem">
-      {% image "/assets/img/emblem-dark.png", "", "200px", "", true, [200, 400] %}
+      {% image "/assets/img/emblem-dark.png", "", "160px", "", true, [160, 320] %}
     </div>
     <p class="nl-card__kicker">{{ n.kicker | tr(lang) }}</p>
     <h1 id="nl-title" class="nl-card__title">{{ n.title | tr(lang) }} <span>Heavy Fuzz</span></h1>
@@ -52,9 +48,7 @@ eleventyComputed:
 
     <p class="nl-card__privacy">{{ n.privacy | tr(lang) }}</p>
   </section>
-  </div>
 </div>
-<p class="nl-page__credit"><a href="{{ site.photoCredit.url }}">{{ i18n[lang].photoBy }}{{ i18n[lang].colon }} Joachim – Shoot Me Again</a></p>
 <script>
   // Envoi sans quitter la page (sinon, le formulaire part normalement vers Brevo)
   (function () {

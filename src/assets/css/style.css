@@ -247,16 +247,30 @@ a:hover { color: var(--creme); }
 }
 
 /* ---------- Page newsletter ---------- */
+.nl-page { position: relative; overflow: hidden; padding: 4.5rem 0 3rem; }
+.nl-page__photo { position: absolute; inset: 0; }
+.nl-page__photo picture { height: 100%; }
+.nl-page__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.85) blur(1px); }
+.nl-page__photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(90% 70% at 50% 40%, rgba(29,29,29,.35), rgba(29,29,29,.85) 70%), linear-gradient(180deg, transparent 60%, var(--noir) 100%);
+}
+.nl-page__credit { margin: -2.2rem 12px 1.2rem; text-align: right; font-size: .72rem; position: relative; }
+.nl-page__credit a { color: var(--creme-2); text-decoration: none; }
+.nl-success { padding: 1.2rem 1.2rem 1rem; border-radius: var(--radius); background: rgba(195,142,64,.12); border: 2px solid var(--ocre); text-align: left; color: var(--creme); }
+.nl-success:focus { outline: none; }
+.nl-success p { margin: 0; }
+.nl-success__title { font: 900 2rem/1 var(--titre); text-transform: uppercase; color: var(--ocre-clair); margin-bottom: .5rem !important; }
 .nl-card {
-  position: relative; margin: 2.5rem 0 3rem; padding: 2rem 1.4rem 1.6rem; text-align: center;
-  background: radial-gradient(120% 80% at 50% 0%, rgba(155,79,150,.28), transparent 60%), var(--noir-2);
-  border: 1px solid var(--noir-3); border-radius: calc(var(--radius) * 1.5);
+  position: relative; margin: 2.5rem 0 1rem; backdrop-filter: blur(6px); padding: 2rem 1.4rem 1.6rem; text-align: center;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(155,79,150,.28), transparent 60%), rgba(38,35,33,.88);
+  border: 1px solid rgba(195,142,64,.35); border-radius: calc(var(--radius) * 1.5);
   box-shadow: 0 20px 50px rgba(0,0,0,.45);
 }
-.nl-card__emblem { width: 140px; margin: -4.2rem auto .4rem; filter: drop-shadow(0 8px 20px rgba(0,0,0,.6)); }
+.nl-card__emblem { width: 180px; margin: -5.6rem auto .2rem; filter: drop-shadow(0 8px 20px rgba(0,0,0,.6)); }
 .nl-card__kicker { margin: 0; color: var(--violet-clair); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
 .nl-card__title {
-  margin: .3rem 0 .8rem; font: 900 clamp(2.4rem, 10vw, 3.6rem)/.95 var(--titre); text-transform: uppercase;
+  margin: .3rem 0 .8rem; font: 900 clamp(2.8rem, 11vw, 4.6rem)/.92 var(--titre); text-transform: uppercase;
   color: var(--creme); text-shadow: 4px 4px 0 var(--ocre);
 }
 .nl-card__title span { display: block; color: var(--ocre-clair); text-shadow: 4px 4px 0 #000; }
@@ -277,3 +291,7 @@ a:hover { color: var(--creme); }
 .nl-form__trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .nl-form__note { margin: .8rem 0 0; font-size: .85rem; color: var(--creme-2); }
 .nl-card__privacy { margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--noir-3); font-size: .75rem; color: #9b9086; text-align: left; }
+@media (min-width: 700px) {
+  .nl-card { padding: 2.4rem 2.6rem 2rem; }
+  .nl-page { padding-top: 6rem; }
+}

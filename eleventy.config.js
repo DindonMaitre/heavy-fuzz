@@ -1,6 +1,7 @@
 // Configuration Eleventy (générateur du site).
 // Les pages sont dans src/, les données dans data/, le site produit dans _site/.
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import Image, { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import { loadConcerts, LANGS } from "./lib/events.mjs";
@@ -52,6 +53,10 @@ export default function (eleventyConfig) {
   };
   eleventyConfig.addGlobalData("site", site);
   eleventyConfig.addGlobalData("links", () => activeLinks(readJson("links").links));
+  // Version de la feuille de style : change à chaque modification, pour que les navigateurs
+  // ne gardent pas une ancienne version en cache (?v=…)
+  eleventyConfig.addGlobalData("cssVersion", () =>
+    createHash("sha1").update(readFileSync("src/assets/css/style.css")).digest("hex").slice(0, 10));
   eleventyConfig.addGlobalData("i18n", () => readJson("i18n"));
   // Adresses et textes des pages traduites (accueil, agenda, à propos)
   eleventyConfig.addGlobalData("pages", () => readJson("pages"));

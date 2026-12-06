@@ -177,7 +177,8 @@ Pour les afficher, ouvre `data/links.json` sur GitHub (icône crayon ✏️) et 
 |---|---|---|
 | Newsletter | page d'inscription (Brevo, Mailchimp, Substack…) | `https://…` |
 | Boutique merch | page de la boutique (Big Cartel, Shopify, Bandcamp…) | `https://heavyfuzz.bigcartel.com` |
-| Playlist | Spotify : playlist → **⋯** → **Partager** → **Copier le lien** (ou lien YouTube) | `https://open.spotify.com/playlist/…` |
+| Playlist Spotify | Spotify : playlist → **⋯** → **Partager** → **Copier le lien** (ou lien YouTube) | `https://open.spotify.com/playlist/…` |
+| Playlist Qobuz | Qobuz : playlist → **Rendre publique** → **Partager** → **Copier le lien** | `https://open.qobuz.com/playlist/…` |
 
 Enregistre (**Commit changes**) : le site se met à jour tout seul en quelques minutes.
 Une adresse doit commencer par `https://` ; sinon la mise à jour s'arrête et l'onglet **Actions** indique quel bouton corriger.

@@ -8,7 +8,8 @@
     {"label": {"fr": "S'abonner à nos concerts", "en": "Subscribe to our gigs", "nl": "Abonneer je op onze concerten"}, "url": {"fr": "/agenda/#abonnement", "en": "/en/gigs/#abonnement", "nl": "/nl/agenda/#abonnement"}, "icon": "bell"},
     {"label": "Newsletter", "url": {"fr": "/newsletter/", "en": "/en/newsletter/", "nl": "/nl/nieuwsbrief/"}, "icon": "newsletter"},
     {"label": {"fr": "Boutique merch", "en": "Merch shop", "nl": "Merchshop"}, "url": "", "icon": "shop", "_todo": "TODO : adresse de la boutique (Big Cartel, Shopify, Bandcamp merch…), commence par https://"},
-    {"label": "Playlist", "url": "https://open.spotify.com/playlist/7k7MujGmLvtfuPGBGHXTSO", "icon": "music"},
+    {"label": "Playlist Spotify", "url": "https://open.spotify.com/playlist/7k7MujGmLvtfuPGBGHXTSO", "icon": "music"},
+    {"label": "Playlist Qobuz", "url": "", "icon": "music", "_todo": "TODO : lien de partage de la playlist Qobuz (https://open.qobuz.com/playlist/... ou https://www.qobuz.com/.../playlists/...)"},
     {"label": {"fr": "Booking : proposer un groupe", "en": "Booking: suggest a band", "nl": "Booking: een band voorstellen"}, "url": {"fr": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20proposition%20de%20groupe", "en": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20band%20suggestion", "nl": "mailto:contact.heavyfuzz@gmail.com?subject=Booking%20-%20voorstel%20van%20een%20band"}, "icon": "mic"},
     {"label": "Contact", "url": "mailto:contact.heavyfuzz@gmail.com", "icon": "mail"}
   ]
